@@ -1,0 +1,38 @@
+import NavBar from './NavBar';
+import styles from './Header.module.css';
+import UserIcon from '../assets/UserIcon';
+import BagIcon from '../assets/BagIcon';
+// Se pide para la pre-entrega
+const Header = ({contadorEnCarrito = 1}) => {
+  return (
+    <header className={styles.header}>
+      {/* Seccion Izquierda: Logo */}
+      <div className={styles.logo}>
+        TTechTienda
+      </div>
+      {/* Seccion Central: Componente NavBar */}
+      <div className={styles.navbarContainer}>
+        <NavBar/>
+      </div>
+      {/* Seccion Derecha: Iconos */}
+      <div className={styles.iconsContainer}>
+        {/* Icono de Usuario
+        <div className={styles.icono}>
+          <UserIcon />
+        </div> */}
+        {/* Icono de Carrito con Contador */}
+        <div className={styles.iconoDeCarrito}>
+          <BagIcon className={styles.icono} />
+          {/* Renderiza el contador solo si es mayor que 0 */}
+          {contadorEnCarrito > 0 && (
+            <span className={styles.contadorDeCarrito}>
+              {contadorEnCarrito}
+            </span>
+          )}
+        </div>
+      </div>
+    </header>   
+  );
+};
+
+export default Header;
